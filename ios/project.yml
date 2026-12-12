@@ -1,0 +1,40 @@
+name: Linc
+options:
+  bundleIdPrefix: com.doing
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.3.0"
+    CURRENT_PROJECT_VERSION: "5"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  Linc:
+    type: application
+    platform: iOS
+    # Sources 走编译；Assets 走资源编译；web 用 folder reference 原样复制，
+    # 这样 bundle 里能保留 web/home.html 的目录结构（普通 group 会把文件平铺到根）
+    sources:
+      - path: Linc/Sources
+      - path: Linc/Resources/Assets.xcassets
+      - path: Linc/Resources/web
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.doing.browser
+        PRODUCT_NAME: Linc
+        INFOPLIST_FILE: Linc/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        # CI / Sideloadly 都不在工程里固定签名，签不签由命令行或 Xcode 决定
+    scheme:
+      gatherCoverageData: false

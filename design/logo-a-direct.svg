@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">doing 直达之门</title>
+  <rect width="512" height="512" rx="112" fill="#142B50"/>
+  <circle cx="211" cy="280" r="92" fill="none" stroke="#66DFC8" stroke-width="38"/>
+  <path d="M303 116V360" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/>
+  <path d="M341 168L378 205L341 242" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

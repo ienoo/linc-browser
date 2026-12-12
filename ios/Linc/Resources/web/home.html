@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵雀浏览器</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111318;
+    --sub: #6b7280;
+    --card: #f3f4f6;
+    --line: #e6e8eb;
+    --brand: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d12;
+      --fg: #f2f4f8;
+      --sub: #8b93a7;
+      --card: #171a22;
+      --line: #252a35;
+      --brand: #4c8dff;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 92px 24px 48px; }
+  .logo {
+    font-size: 25px; font-weight: 600; letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .tag { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 38px; }
+  form {
+    display: flex; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 26px; height: 52px; padding: 0 6px 0 18px;
+  }
+  input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    color: var(--fg); font-size: 16px; height: 100%;
+  }
+  input::placeholder { color: var(--sub); }
+  button {
+    border: 0; background: var(--brand); color: #fff;
+    border-radius: 20px; height: 40px; padding: 0 17px;
+    font-size: 14px; font-weight: 500;
+  }
+  button:active { opacity: .82; }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 34px;
+  }
+  a.site {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 74px; gap: 7px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--fg); text-decoration: none; font-size: 13px;
+  }
+  a.site:active { background: var(--line); }
+  .mark {
+    width: 24px; height: 24px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 600;
+  }
+  .foot {
+    margin-top: 44px; text-align: center;
+    font-size: 12px; color: var(--sub);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">灵雀浏览器</div>
+  <div class="tag">没有开屏，没有摇一摇</div>
+
+  <form onsubmit="return go(event)">
+    <input id="q" type="text" placeholder="搜索或输入网址" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button type="submit">前往</button>
+  </form>
+
+  <div class="grid">
+    <a class="site" href="https://www.bing.com"><span class="mark">B</span>必应</a>
+    <a class="site" href="https://www.zhihu.com"><span class="mark">知</span>知乎</a>
+    <a class="site" href="https://www.bilibili.com"><span class="mark">B</span>哔哩哔哩</a>
+    <a class="site" href="https://weibo.com"><span class="mark">微</span>微博</a>
+    <a class="site" href="https://github.com"><span class="mark">G</span>GitHub</a>
+    <a class="site" href="https://www.baidu.com"><span class="mark">百</span>百度</a>
+  </div>
+
+  <div class="foot">灵雀浏览器 0.3</div>
+</div>
+
+<script>
+function go(e) {
+  e.preventDefault();
+  var v = document.getElementById('q').value.trim();
+  if (!v) return false;
+  if (/^https?:\/\//i.test(v)) {
+    location.href = v;
+  } else if (v.indexOf('.') > -1 && v.indexOf(' ') === -1) {
+    location.href = 'https://' + v;
+  } else {
+    location.href = 'https://www.bing.com/search?q=' + encodeURIComponent(v);
+  }
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>doing · 下载页界面预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #EEF0F4;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    padding: 28px 20px 40px;
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .phone {
+    width: 372px;
+    background: #FBF8FD;
+    border-radius: 26px;
+    box-shadow: 0 10px 34px rgba(20, 30, 50, .16);
+    overflow: hidden;
+    border: 1px solid #DDE1E8;
+  }
+  .caption {
+    text-align: center;
+    font-size: 13px;
+    color: #5A5F6A;
+    padding: 10px 0 14px;
+    background: #FBF8FD;
+  }
+  .statusbar {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 11px;
+    color: #44474E;
+    opacity: .65;
+  }
+  .toolbar {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px 0 14px;
+    gap: 14px;
+  }
+  .toolbar .title { font-size: 20px; font-weight: 500; color: #1B1B1F; flex: 1; }
+  .icon { width: 22px; height: 22px; display: block; }
+  .summary {
+    padding: 0 20px 10px;
+    font-size: 12px;
+    color: #5C616B;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    padding: 13px 18px;
+    min-height: 72px;
+    gap: 10px;
+    border-top: 1px solid #E6E8EB;
+  }
+  .row:first-of-type { border-top: none; }
+  .main { flex: 1; min-width: 0; }
+  .name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1B1B1F;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #5C616B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar {
+    margin-top: 8px;
+    height: 3px;
+    border-radius: 2px;
+    background: #E1E4EA;
+    overflow: hidden;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: #1F6FEB;
+  }
+  .action {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .action svg { width: 22px; height: 22px; fill: #5C616B; }
+  .empty {
+    padding: 74px 40px;
+    text-align: center;
+  }
+  .empty .big { font-size: 15px; color: #1B1B1F; font-weight: 500; }
+  .empty .small { margin-top: 8px; font-size: 13px; color: #5C616B; line-height: 1.7; }
+  .dim { opacity: .5; }
+</style>
+</head>
+<body>
+
+<div>
+  <div class="phone">
+    <div class="statusbar"><span>14:12</span><span>5G ▮▮▮ 82%</span></div>
+    <div class="toolbar">
+      <svg class="icon" viewBox="0 0 24 24"><path fill="#1B1B1F" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      <div class="title">下载</div>
+      <svg class="icon" viewBox="0 0 24 24"><path fill="#44474E" d="M12 8a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4z"/></svg>
+    </div>
+    <div class="summary">2 个下载中 · 已完成 3</div>
+
+    <div class="row">
+      <div class="main">
+        <div class="name">芜湖麻将规则说明.pdf</div>
+        <div class="meta">3.4 MB / 12.8 MB · 1.6 MB/s</div>
+        <div class="bar"><i style="width:27%"></i></div>
+      </div>
+      <div class="action">
+        <svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="main">
+        <div class="name">doing-v0.2.1-debug.apk</div>
+        <div class="meta">已暂停 · 5.1 MB / 7.7 MB</div>
+        <div class="bar"><i style="width:66%"></i></div>
+      </div>
+      <div class="action">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="main">
+        <div class="name">考勤模板 2026.xlsx</div>
+        <div class="meta">184.2 KB · 12-12 13:58</div>
+      </div>
+      <div class="action"></div>
+    </div>
+
+    <div class="row">
+      <div class="main">
+        <div class="name">员工手册.zip</div>
+        <div class="meta">失败 · 连接超时</div>
+      </div>
+      <div class="action">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="main">
+        <div class="name">门禁导出记录.csv</div>
+        <div class="meta">42.6 KB · 12-11 18:20</div>
+      </div>
+      <div class="action"></div>
+    </div>
+  </div>
+  <div class="caption">下载列表 · 进行中 / 暂停 / 完成 / 失败</div>
+</div>
+
+<div>
+  <div class="phone">
+    <div class="statusbar"><span>14:12</span><span>5G ▮▮▮ 82%</span></div>
+    <div class="toolbar">
+      <svg class="icon" viewBox="0 0 24 24"><path fill="#1B1B1F" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      <div class="title">下载</div>
+      <svg class="icon" viewBox="0 0 24 24"><path fill="#44474E" d="M12 8a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4zm0 6a2 2 0 110-4 2 2 0 010 4z"/></svg>
+    </div>
+    <div class="summary">仅保存在本机，不会上传</div>
+
+    <div class="empty">
+      <svg width="64" height="64" viewBox="0 0 24 24" style="fill:#8A8F99;opacity:.55"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      <div class="big" style="margin-top:18px">还没有下载</div>
+      <div class="small">网页里的文件下载后会出现在这里<br>下载完的文件保存在「下载/doing」目录</div>
+    </div>
+  </div>
+  <div class="caption">空状态</div>
+</div>
+
+</body>
+</html>

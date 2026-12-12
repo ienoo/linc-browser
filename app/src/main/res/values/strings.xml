@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">灵雀浏览器</string>
+
+    <string name="url_hint">输入网址或搜索</string>
+
+    <string name="cd_back">后退</string>
+    <string name="cd_reload">刷新</string>
+    <string name="cd_menu">菜单</string>
+    <string name="cd_scan">扫一扫</string>
+    <string name="cd_scan_close">关闭扫一扫</string>
+    <string name="cd_torch">手电筒</string>
+
+    <string name="scan_title">扫一扫</string>
+    <string name="scan_hint">将二维码放入框内，自动识别</string>
+    <string name="scan_gallery">从相册选择图片</string>
+    <string name="scan_torch_on">手电筒已打开</string>
+    <string name="scan_torch_off">手电筒已关闭</string>
+    <string name="scan_initializing">正在启动相机…</string>
+    <string name="scan_reading_image">正在识别图片…</string>
+    <string name="scan_camera_unavailable">相机不可用，可从相册选择图片识别</string>
+    <string name="scan_no_camera">这台设备没有可用的摄像头</string>
+    <string name="scan_permission_title">需要相机权限</string>
+    <string name="scan_permission_message">扫一扫要用相机取景。你可以授权，也可以直接从相册选择二维码图片。</string>
+    <string name="scan_permission_grant">去授权</string>
+    <string name="scan_permission_denied">未获得相机权限，只能从相册识别</string>
+    <string name="scan_not_found">没有识别到二维码或条形码</string>
+    <string name="scan_image_failed">图片读取失败</string>
+    <string name="scan_result_title">扫描结果</string>
+    <string name="scan_open">打开</string>
+    <string name="scan_search">搜索</string>
+    <string name="scan_copy">复制</string>
+    <string name="scan_copied">已复制到剪贴板</string>
+    <string name="scan_clipboard_label">扫描结果</string>
+    <string name="scan_only_web">这个内容不是网页链接，已按文本处理</string>
+
+    <string name="dialog_external_title">网页要打开外部应用</string>
+    <string name="dialog_allow">允许</string>
+    <string name="dialog_deny">拒绝</string>
+
+    <string name="menu_home">回到首页</string>
+    <string name="menu_history">历史记录</string>
+    <string name="menu_js">JavaScript</string>
+    <string name="menu_reset_perms">清除网站跳转权限</string>
+
+    <string name="history_title">历史记录</string>
+    <string name="history_clear">清空</string>
+    <string name="history_summary">仅保存在本机 · %1$d 条</string>
+    <string name="history_summary_empty">仅保存在本机，不会上传</string>
+    <string name="history_empty_title">还没有浏览记录</string>
+    <string name="history_empty_hint">打开网页后会自动记在这里\n只保存在本机，可随时清空</string>
+    <string name="history_today">今天 %1$s</string>
+    <string name="history_yesterday">昨天 %1$s</string>
+    <string name="history_delete_title">删除这条记录？</string>
+    <string name="history_deleted">已删除</string>
+    <string name="history_delete_failed">删除失败</string>
+    <string name="history_clear_title">清空浏览历史？</string>
+    <string name="history_clear_message">只清除本机的访问记录，不影响网页数据和 Cookie。</string>
+    <string name="history_cleared">历史记录已清空</string>
+    <string name="history_clear_failed">清空失败</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+
+    <string name="toast_blocked_jump">已拦截 %1$d 次自动跳转</string>
+    <string name="toast_no_app">没有应用能打开这个链接</string>
+    <string name="toast_perms_cleared">跳转权限已清除</string>
+    <string name="toast_only_web_links">只接受 http 或 https 网页链接</string>
+    <string name="share_target_name">在灵雀浏览器中打开</string>
+    <string name="toast_js_on">JavaScript 已开启</string>
+    <string name="toast_js_off">JavaScript 已关闭（极简模式）</string>
+
+    <!-- 下载 -->
+    <string name="menu_downloads">下载</string>
+    <string name="cd_downloads">下载</string>
+
+    <string name="downloads_title">下载</string>
+    <string name="downloads_summary_empty">仅保存在本机，不会上传</string>
+    <string name="downloads_summary">共 %1$d 个 · 已完成 %2$d</string>
+    <string name="downloads_summary_running">%1$d 个下载中 · 已完成 %2$d</string>
+    <string name="downloads_empty_title">还没有下载</string>
+    <string name="downloads_empty_hint">网页里的文件下载后会出现在这里\n下载完的文件保存在「下载/灵雀」目录</string>
+
+    <string name="download_channel_name">下载</string>
+    <string name="download_channel_desc">显示正在下载的文件和进度</string>
+    <string name="download_preparing">准备下载…</string>
+    <string name="download_unknown_name">未命名文件</string>
+    <string name="download_pause">暂停</string>
+    <string name="download_resume">继续</string>
+    <string name="download_cancel">取消</string>
+    <string name="download_done_notif">下载完成</string>
+    <string name="download_failed_notif">下载失败</string>
+    <string name="download_paused_notif">已暂停，点按继续</string>
+    <string name="download_canceled_notif">已取消下载</string>
+    <string name="download_share_title">分享文件</string>
+    <string name="download_link_label">下载链接</string>
+
+    <string name="download_progress_known">%1$s / %2$s</string>
+    <string name="download_progress_speed">%1$s · %2$s</string>
+    <string name="download_size_pair">%1$s / %2$s</string>
+    <string name="download_meta_running">%1$s · %2$s</string>
+    <string name="download_meta_running_nospeed">%1$s</string>
+    <string name="download_meta_pending">等待中…</string>
+    <string name="download_meta_paused">已暂停 · %1$s</string>
+    <string name="download_meta_done">%1$s · %2$s</string>
+    <string name="download_meta_failed">失败 · %1$s</string>
+    <string name="download_meta_canceled">已取消</string>
+
+    <string name="download_error_dns">域名解析失败，请检查网络</string>
+    <string name="download_error_timeout">连接超时</string>
+    <string name="download_error_http">服务器返回 %1$d</string>
+    <string name="download_error_space">存储空间不足</string>
+    <string name="download_error_permission">没有写入权限</string>
+    <string name="download_error_unknown">下载失败</string>
+
+    <string name="download_action_open">打开</string>
+    <string name="download_action_share">分享</string>
+    <string name="download_action_retry">重新下载</string>
+    <string name="download_action_copy">复制链接</string>
+    <string name="download_action_delete">删除</string>
+
+    <string name="download_delete_title">删除这个下载？</string>
+    <string name="download_delete_message_file">会同时删掉已下载的文件：\n%1$s</string>
+    <string name="download_delete_message_record">会清除这条记录：\n%1$s</string>
+    <string name="download_clear_menu">清除已完成</string>
+    <string name="download_clear_title">清除已完成记录？</string>
+    <string name="download_clear_message">只清除列表里的已结束记录，已下载的文件会保留。</string>
+    <string name="download_clear_confirm">清除</string>
+
+    <string name="download_toast_waiting">等待中，请稍候</string>
+    <string name="download_toast_missing">文件不存在，可能已被删除</string>
+    <string name="download_toast_install_permission">请先允许安装未知应用，再点一次安装</string>
+    <string name="download_toast_no_app">没有应用能打开这个文件</string>
+    <string name="download_toast_copied">链接已复制</string>
+    <string name="download_toast_deleted">已删除</string>
+    <string name="download_toast_cleared">已清除 %1$d 条记录</string>
+
+    <string name="download_blob_saved">已保存：%1$s</string>
+    <string name="download_blob_too_large">页面生成的文件太大（%1$s），请用系统浏览器下载</string>
+    <string name="download_blob_failed">页面生成的文件保存失败</string>
+    <string name="download_started">开始下载：%1$s</string>
+    <string name="download_error_http_unsupported">这种链接不支持下载</string>
+
+    <string name="image_menu_title">这张图片</string>
+    <string name="image_menu_save">保存图片</string>
+    <string name="image_menu_copy">复制图片地址</string>
+</resources>

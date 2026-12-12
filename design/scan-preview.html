@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>doing 扫一扫 · 界面确认</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F5F6F8;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    padding: 34px 28px 40px;
+    color: #11151C;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { display: flex; gap: 54px; justify-content: center; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cap { font-size: 13px; color: #66707F; letter-spacing: .2px; }
+  .cap b { color: #11151C; font-weight: 600; }
+
+  .phone {
+    width: 360px; height: 720px; border-radius: 34px; overflow: hidden;
+    position: relative; background: #fff;
+    box-shadow: 0 18px 44px rgba(17,21,28,.16), 0 2px 6px rgba(17,21,28,.06);
+    border: 7px solid #16181D;
+  }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+  /* 状态栏 */
+  .status {
+    height: 26px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; font-size: 11px; font-weight: 600; letter-spacing: .3px;
+  }
+  .status .dots { display: flex; gap: 4px; align-items: center; }
+  .status .dots i { display: block; width: 4px; height: 8px; background: currentColor; border-radius: 1px; opacity: .85; }
+
+  /* 工具栏 */
+  .toolbar {
+    height: 48px; display: flex; align-items: center; padding: 0 6px; flex: 0 0 auto;
+  }
+  .icon {
+    width: 40px; height: 40px; flex: 0 0 40px;
+    display: grid; place-items: center; color: #22262E;
+  }
+  .icon svg { display: block; }
+  .url {
+    flex: 1 1 auto; height: 38px; margin: 0 4px; border-radius: 19px;
+    background: #F0F1F4; display: flex; align-items: center;
+    padding: 0 14px; font-size: 13px; color: #9AA0AA; overflow: hidden; white-space: nowrap;
+  }
+
+  /* 首页 */
+  .home { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; padding: 46px 24px 0; }
+  .brand { font-size: 26px; font-weight: 600; letter-spacing: -.5px; }
+  .brand span { color: #1F6FEB; }
+  .sub { margin-top: 6px; font-size: 12px; color: #9AA0AA; }
+  .searchbox {
+    margin-top: 26px; width: 100%; height: 46px; border-radius: 23px;
+    background: #F0F1F4; display: flex; align-items: center; gap: 9px;
+    padding: 0 18px; color: #9AA0AA; font-size: 13px;
+  }
+  .foot { margin-top: auto; padding-bottom: 22px; font-size: 11px; color: #B8BEC7; }
+
+  /* 扫码页 */
+  .scan { position: absolute; inset: 0; background: #0B0F16; }
+  .camera {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 90% at 50% 30%, #3A4756 0%, #232C38 42%, #10151D 78%),
+      linear-gradient(180deg, #1C242F, #0B0F16);
+  }
+  .camera::after {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(120deg, rgba(255,255,255,.024) 0 2px, transparent 2px 7px);
+  }
+  .scanTop {
+    position: absolute; top: 26px; left: 0; right: 0; height: 56px;
+    display: flex; align-items: center; padding: 0 6px; z-index: 4;
+  }
+  .scanTop .icon { color: #fff; }
+  .scanTop .title { font-size: 17px; font-weight: 700; color: #fff; margin-left: 2px; letter-spacing: .4px; }
+  .scanTop .spacer { flex: 1; }
+  .torch { opacity: .5; }
+
+  .frame {
+    position: absolute; left: 50%; top: 44%; width: 250px; height: 250px;
+    transform: translate(-50%, -50%); z-index: 3;
+    box-shadow: 0 0 0 2000px rgba(0,0,0,.66);
+  }
+  .frame i {
+    position: absolute; width: 22px; height: 22px; border: 3px solid #fff; border-radius: 3px;
+  }
+  .frame i.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+  .frame i.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 6px; }
+  .frame i.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 6px; }
+  .frame i.br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+  .scanline {
+    position: absolute; left: 10px; right: 10px; top: 44%; height: 2.4px;
+    background: linear-gradient(90deg, rgba(31,111,235,0) 0%, #4E93F5 18%, #1F6FEB 50%, #4E93F5 82%, rgba(31,111,235,0) 100%);
+    border-radius: 2px; box-shadow: 0 0 12px rgba(78,147,245,.75);
+  }
+
+  .scanBottom {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+    padding: 0 24px 30px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  }
+  .hint { font-size: 13px; color: rgba(255,255,255,.8); }
+  .pill {
+    height: 44px; padding: 0 20px; border-radius: 22px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.24);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: #fff; font-weight: 500;
+  }
+
+  .nav {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 22px;
+    display: grid; place-items: center; z-index: 5;
+  }
+  .nav b { width: 96px; height: 4px; border-radius: 2px; background: #C9CDD4; opacity: .8; }
+  .scan .nav b { background: rgba(255,255,255,.45); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 主界面 -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="status"><span>11:07</span><span class="dots"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i></span></div>
+
+        <div class="toolbar">
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+          </div>
+          <div class="url">输入网址或搜索</div>
+
+          <!-- 新增：扫一扫 -->
+          <div class="icon" style="color:#1F6FEB">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M4 9V5.6A1.6 1.6 0 0 1 5.6 4H9"/>
+              <path d="M15 4h3.4A1.6 1.6 0 0 1 20 5.6V9"/>
+              <path d="M4 15v3.4A1.6 1.6 0 0 0 5.6 20H9"/>
+              <path d="M15 20h3.4A1.6 1.6 0 0 0 20 18.4V15"/>
+              <path d="M7 12h10"/>
+            </svg>
+          </div>
+
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 12a7.5 7.5 0 1 1 -2.4 -5.5"/>
+              <path d="M19.5 4.2v4.4h-4.4"/>
+            </svg>
+          </div>
+          <div class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="home">
+          <div class="brand">doing<span>.</span></div>
+          <div class="sub">打开就是网页，中间没有别的</div>
+          <div class="searchbox">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+            <span>搜索或输入网址</span>
+          </div>
+          <div class="foot">doing手机浏览器 0.2.1</div>
+        </div>
+
+        <div class="nav"><b></b></div>
+      </div>
+    </div>
+    <div class="cap">主界面 · <b>地址栏右侧新增扫一扫</b></div>
+  </div>
+
+  <!-- 扫码页 -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="scan">
+          <div class="camera"></div>
+
+          <div class="scanTop">
+            <div class="icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 6.5L17.5 17.5"/><path d="M17.5 6.5L6.5 17.5"/></svg>
+            </div>
+            <div class="title">扫一扫</div>
+            <div class="spacer"></div>
+            <div class="icon torch">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3.2L7.6 13.1h3.6l-1.2 7.7l6.4-10.6h-3.8z"/></svg>
+            </div>
+          </div>
+
+          <div class="frame">
+            <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+          </div>
+          <div class="scanline"></div>
+
+          <div class="scanBottom">
+            <div class="hint">将二维码放入框内，自动识别</div>
+            <div class="pill">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M6 4.5H18A1.5 1.5 0 0 1 19.5 6V18A1.5 1.5 0 0 1 18 19.5H6A1.5 1.5 0 0 1 4.5 18V6A1.5 1.5 0 0 1 6 4.5Z"/>
+                <path d="M4.8 17.2l4-5.2 4 4.4 2.2-2.5 4 4.3" stroke-linecap="round"/>
+                <circle cx="8.6" cy="7.4" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+              从相册选择图片
+            </div>
+          </div>
+
+          <div class="nav"><b></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">扫码页 · <b>深色取景 + 相册兜底</b></div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">doing 灵雀轻启</title>
+  <rect width="512" height="512" rx="112" fill="#142B50"/>
+  <circle cx="218" cy="278" r="96" fill="none" stroke="#FFFFFF" stroke-width="36"/>
+  <path d="M314 122V366" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+  <path d="M153 288C177 260 202 260 228 280C246 250 274 242 302 254" fill="none" stroke="#66DFC8" stroke-width="25" stroke-linecap="round"/>
+</svg>

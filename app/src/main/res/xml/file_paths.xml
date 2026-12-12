@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  交给系统打开/安装/分享的文件路径白名单。
+  只放下载目录和安装用的缓存副本，不开放整个应用私有空间。
+-->
+<paths>
+    <!-- API 26~28：下载完成后的正式文件留在应用专属 Download 目录 -->
+    <external-files-path
+        name="downloads"
+        path="Download/" />
+    <!-- 外部存储不可用时的内部回退目录 -->
+    <files-path
+        name="internal_downloads"
+        path="downloads/" />
+    <!-- 安装 apk 前复制出来的临时副本 -->
+    <cache-path
+        name="apk"
+        path="apk/" />
+</paths>

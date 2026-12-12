@@ -1,0 +1,14 @@
+# 默认全部按 LF 入库：iOS 的 yml / swift / shell 都要求 LF，
+# 否则在 mac 上跑 CI 会因 CRLF 出各种诡异的解析错
+* text=auto eol=lf
+
+# Windows 专有脚本保持 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.apk binary
+*.ipa binary

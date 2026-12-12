@@ -1,0 +1,35 @@
+# ---------- Android ----------
+build/
+.gradle/
+.kotlin/
+local.properties
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ---------- iOS / Xcode ----------
+# 工程由 XcodeGen 从 ios/project.yml 生成，不把 pbxproj 入库，避免手写/合并冲突
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/build/
+ios/DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.xcarchive
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+.vscode/
+
+# ---------- WorkBuddy 本地工作数据 ----------
+# 里面是会话记忆与内部状态。若想跨机同步项目笔记，删掉这两行即可
+.workbuddy/
+
+# ---------- 第三方库副本（pip 装出来的，可由 requirements 重建） ----------
+tools/libs/

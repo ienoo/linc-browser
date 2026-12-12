@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#1F6FEB</color>
+    <!-- 图标底色：浅米白，替换原先的深紫黑 #262239 -->
+    <color name="ic_launcher_background">#F2F6F5</color>
+    <color name="history_divider">#E6E8EB</color>
+    <!-- 扫码页 -->
+    <color name="scan_bg">#0B0F16</color>
+    <color name="scan_mask">#A6000000</color>
+    <color name="scan_frame">#FFFFFF</color>
+    <color name="scan_line">#1F6FEB</color>
+</resources>

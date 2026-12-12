@@ -1,0 +1,85 @@
+name: iOS Build
+
+# 产物是「未签名 ipa」，由 Windows 侧 Sideloadly 用 Apple ID 重新签名后装到 iPhone。
+# 不在 CI 里做签名：签名证书需要你的开发者账号，不该放在仓库里。
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+
+      - name: 工具链版本
+        run: |
+          xcodebuild -version
+          xcode-select -p
+          sw_vers
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 生成 Xcode 工程
+        working-directory: ios
+        run: |
+          xcodegen generate
+          echo "--- 生成的工程 ---"
+          ls -la
+          xcodebuild -list -project Linc.xcodeproj
+
+      - name: 编译（不签名）
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Linc.xcodeproj \
+            -scheme Linc \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/Linc.xcarchive" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: 核对产物
+        run: |
+          APP="$RUNNER_TEMP/Linc.xcarchive/Products/Applications/Linc.app"
+          test -d "$APP" || { echo "没有找到 Linc.app"; exit 1; }
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleDisplayName" "$APP/Info.plist"
+          echo "--- 图标是否进包 ---"
+          ls -la "$APP" | grep -i appicon || echo "警告：AppIcon 未找到"
+          echo "--- 首页资源是否进包 ---"
+          ls -la "$APP/web/" || echo "警告：web/home.html 未打包"
+
+      - name: 打包 ipa
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/Linc.xcarchive/Products/Applications/Linc.app"
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          # -y 保留符号链接，-r 递归；ipa 就是「Payload/xxx.app」的 zip
+          zip -qry "Linc-unsigned.ipa" Payload
+          ls -lh "Linc-unsigned.ipa"
+          unzip -l "Linc-unsigned.ipa" | head -12
+
+      - name: 上传 ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Linc-unsigned-ipa
+          path: ${{ runner.temp }}/Linc-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

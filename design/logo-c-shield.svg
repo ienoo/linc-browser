@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">doing 安静守护</title>
+  <rect width="512" height="512" rx="112" fill="#F2F6FA"/>
+  <path d="M256 102C305 133 346 143 378 145V259C378 333 329 386 256 410C183 386 134 333 134 259V145C166 143 207 133 256 102Z" fill="#142B50"/>
+  <circle cx="225" cy="258" r="63" fill="none" stroke="#66DFC8" stroke-width="30"/>
+  <path d="M288 169V326" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+</svg>
