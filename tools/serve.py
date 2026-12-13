@@ -334,12 +334,14 @@ def local_ips():
     """
     本机所有可用的 IPv4，出口地址排第一个。
 
-    顺序很关键：装过 VMware/Hyper-V 的机器会有 192.168.217.1 这类虚拟网卡，
+    顺序很关键：装过 VMware/Hyper-V 的机器会有 192.168.x.1 这类虚拟网卡，
     手机根本连不上。用一次 UDP 探测拿到实际出口地址，把它顶到最前面，
     清单里自动填的 apkUrl 才不会指向一张连不通的网卡。
+
+    探测目标用公网地址即可 —— UDP connect 不会真的发包，只是借路由表问出本机出口 IP。
     """
     egress = None
-    for probe in ("192.168.10.101", "8.8.8.8"):
+    for probe in ("1.1.1.1", "8.8.8.8"):
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.connect((probe, 80))

@@ -3,9 +3,19 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
-// 在线更新的清单地址。改 gradle.properties 里的 LINC_UPDATE_MANIFEST_URL 就能换，
-// 不用动代码；留空则整条更新链路休眠（菜单点下去会提示还没配）。
-def updateManifestUrl = (project.findProperty('LINC_UPDATE_MANIFEST_URL') ?: '').toString()
+// 在线更新的清单地址。取值优先级：-P 参数 / gradle.properties → local.properties。
+// 仓库里的 gradle.properties 刻意留空（真实地址属于部署环境，不入库），
+// 本机把 linc.update.manifestUrl 写进 local.properties 即可；两处都空则整条更新链路休眠。
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def updateManifestUrl = (
+    project.findProperty('LINC_UPDATE_MANIFEST_URL')
+        ?: localProps.getProperty('linc.update.manifestUrl')
+        ?: ''
+).toString()
 
 android {
     namespace 'com.doing.browser'

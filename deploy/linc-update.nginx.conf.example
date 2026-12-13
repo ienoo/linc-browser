@@ -1,10 +1,17 @@
-# 灵雀浏览器 · 在线更新入口
-# 链路：公网 :62960 → iKuai DNAT → 6.100:80 → 本机 nginx 按 server_name 分流 → 6.122:9081
-# 不用新建 DNAT、不加 DNS：*.test.thdao.net 已是泛解析，62960 也已存在。
+# 灵雀浏览器 · 在线更新入口（部署模板）
+#
+# 仓库里只放这份模板，真实域名与上游地址留在 deploy/local/linc-update.nginx.conf
+# （该目录不入库）。部署到反向代理机时把两处占位替换掉：
+#
+#   UPDATE_DOMAIN  对外域名，例如 update.example.com
+#   UPSTREAM_ADDR  更新服务容器的 host:port，例如 10.0.0.10:9081
+#
+# 前置若已有 DNAT / 端口映射或泛解析，只需要把请求转到本 server 的 listen 端口，
+# 不必为本服务单独加规则。
 server {
     listen 80;
     listen [::]:80;
-    server_name linc.test.thdao.net;
+    server_name UPDATE_DOMAIN;
 
     proxy_http_version 1.1;
     proxy_set_header Host              $host;
@@ -18,18 +25,18 @@ server {
     # 清单不缓存。容器里已经发过一次，这里再兜一层 ——
     # 哪天前面挂了 CDN 或中间代理，也不至于把老版本钉在用户手机上。
     location = /version.json {
-        proxy_pass http://192.168.6.122:9081/version.json;
+        proxy_pass http://UPSTREAM_ADDR/version.json;
         add_header Cache-Control "no-store, no-cache, must-revalidate" always;
     }
 
     # apk 有 7MB 上下，家宽上行慢的时候要等几十秒，读超时放宽
     location /apk/ {
-        proxy_pass http://192.168.6.122:9081;
+        proxy_pass http://UPSTREAM_ADDR;
         proxy_read_timeout 300s;
         add_header Cache-Control "public, max-age=604800" always;
     }
 
     location / {
-        proxy_pass http://192.168.6.122:9081;
+        proxy_pass http://UPSTREAM_ADDR;
     }
 }

@@ -37,3 +37,11 @@ tools/libs/
 # ---------- 更新清单 ----------
 # 由 tools/make_manifest.py 现生成，apkUrl 跟着部署环境变，不入库
 version.json
+
+# ---------- 部署环境真实参数 ----------
+# 主机名、内网 IP、对外域名只放本地，仓库里只留 *.example 模板
+deploy/local/
+
+# ---------- Python ----------
+__pycache__/
+*.pyc

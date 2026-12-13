@@ -11,7 +11,12 @@ sha256 和实际文件对不上 —— 每一样都会让用户端更新失败�
     python deploy/publish.py --skip-build    # 复用现有 apk（只发布）
     python deploy/publish.py --notes "..."   # 临时指定更新说明（默认读 update-notes.txt）
 
-前置：本机能免密 ssh 到 dk-m（6.122），容器 linc-update 已运行。
+前置：
+  1. 本机能免密 ssh 到发布机（ssh 别名在 ~/.ssh/config 里配好）；
+  2. 容器 linc-update 已运行；
+  3. deploy/local/publish.env 已填好三项地址参数
+     （参考同目录 publish.env.example；该文件与 deploy/local/ 整个目录都不入库，
+      仓库里不会出现任何真实主机名、内网 IP 或域名）。
 """
 
 import argparse
@@ -25,10 +30,56 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOST = "dk-m"
-REMOTE_ROOT = "/data/linc-update/html"
-PUBLIC_BASE = "http://linc.test.thdao.net:62960"
+ENV_FILE = Path(__file__).resolve().parent / "local" / "publish.env"
 KEEP_APK = 3  # 服务器上保留几个历史包，多余的回滚点没意义，还占盘
+
+
+def load_env(path):
+    """读 KEY=VALUE 形式的本地配置。没有这个文件就不发布 ——
+    宁可报错也不内置默认地址，内置了迟早会漏进仓库。"""
+    if not path.exists():
+        sys.exit(
+            f"  缺少 {path.relative_to(ROOT)}\n"
+            f"  复制 {path.parent.name}/publish.env.example 为 publish.env 并填好地址"
+        )
+
+    cfg = {}
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, sep, value = line.partition("=")
+        if not sep:
+            continue
+        value = value.strip().strip('"').strip("'")
+        cfg[key.strip()] = value
+    return cfg
+
+
+ENV = {}
+HOST = ""
+REMOTE_ROOT = ""
+PUBLIC_BASE = ""
+
+
+def require_config():
+    """加载本地配置并校验，缺项直接退出。放在 main 里调用，
+    这样 --help 不会被配置缺失挡住。"""
+    global ENV, HOST, REMOTE_ROOT, PUBLIC_BASE
+    ENV = load_env(ENV_FILE)
+    HOST = ENV.get("LINC_SSH_HOST", "").strip()
+    REMOTE_ROOT = ENV.get("LINC_REMOTE_ROOT", "").strip()
+    PUBLIC_BASE = ENV.get("LINC_PUBLIC_BASE", "").strip().rstrip("/")
+
+    missing = [
+        k for k, v in {
+            "LINC_SSH_HOST": HOST,
+            "LINC_REMOTE_ROOT": REMOTE_ROOT,
+            "LINC_PUBLIC_BASE": PUBLIC_BASE,
+        }.items() if not v
+    ]
+    if missing:
+        sys.exit(f"  {ENV_FILE.name} 缺少配置：{'、'.join(missing)}")
 
 
 def sh(cmd, extra_env=None):
@@ -132,6 +183,8 @@ def main():
     parser.add_argument("--skip-build", action="store_true", help="复用已有 apk，不重新编译")
     parser.add_argument("--notes", help="更新说明，默认读 update-notes.txt")
     args = parser.parse_args()
+
+    require_config()
 
     version_name, version_code = gradle_info()
     print(f"  版本 {version_name} ({version_code})")
