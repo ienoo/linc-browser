@@ -16,4 +16,12 @@
     <cache-path
         name="apk"
         path="apk/" />
+    <!-- 在线更新下载下来的新版本安装包 -->
+    <cache-path
+        name="update"
+        path="update/" />
+    <!-- 网页「拍照上传」时，相机把照片写到这里 -->
+    <cache-path
+        name="capture"
+        path="capture/" />
 </paths>

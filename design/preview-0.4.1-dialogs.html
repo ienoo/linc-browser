@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>灵雀浏览器 0.4.1 弹窗预览</title>
+<style>
+  :root{
+    --bg:#E9EEF0; --phone:#F2F6F5; --surface:#FFFFFF;
+    --text:#26333A; --sub:#5A6A67; --faint:#8C9A96;
+    --teal:#10B3A3; --teal-ink:#04100E; --line:#DCE5E2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text)}
+  .wrap{max-width:1300px;margin:0 auto;padding:34px 26px 44px}
+  h1{font-size:19px;font-weight:600;margin:0 0 6px}
+  .lead{font-size:13px;color:var(--sub);margin:0 0 26px}
+  .row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+  .col{flex:0 0 auto;width:372px}
+  .cap{font-size:12px;color:var(--faint);margin:0 0 8px;letter-spacing:.02em}
+
+  .phone{position:relative;width:372px;height:648px;border-radius:36px;
+    background:var(--phone);overflow:hidden;
+    box-shadow:0 1px 2px rgba(16,32,30,.06),0 18px 40px -18px rgba(16,32,30,.34)}
+  .status{position:absolute;top:0;left:0;right:0;height:38px;display:flex;
+    align-items:center;justify-content:space-between;padding:0 22px;
+    font-size:11px;color:var(--faint)}
+  .page{padding:56px 22px 0}
+  .url{height:34px;border-radius:17px;background:#E4EBE9;display:flex;align-items:center;
+    padding:0 14px;font-size:12px;color:var(--sub);overflow:hidden;white-space:nowrap}
+  .skeleton{margin-top:20px;display:flex;flex-direction:column;gap:11px}
+  .bar{height:11px;border-radius:6px;background:#E1E8E6}
+  .bar.w60{width:60%} .bar.w80{width:80%} .bar.w45{width:45%}
+
+  /* 对话框 */
+  .scrim{position:absolute;inset:0;background:rgba(12,26,24,.36)}
+  .dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);
+    background:var(--surface);border-radius:26px;padding:24px 22px 12px;
+    box-shadow:0 2px 6px rgba(10,25,22,.10),0 24px 60px -20px rgba(10,25,22,.5)}
+  .dlg h2{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.4}
+  .dlg p{font-size:14px;line-height:1.7;margin:0;color:var(--sub);white-space:pre-line}
+  .host{font-size:13px;color:var(--text);margin:0 0 10px;font-weight:500}
+  .input{margin-top:14px;height:44px;border-radius:12px;background:#EDF2F0;
+    display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--text)}
+  .check{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--sub)}
+  .box{width:19px;height:19px;border-radius:5px;border:1.6px solid #B9C7C3;flex:0 0 auto}
+  .box.on{background:var(--teal);border-color:var(--teal);position:relative}
+  .box.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+    border:2px solid #04100E;border-top:0;border-left:0;transform:rotate(42deg)}
+  .opts{margin-top:8px;display:flex;flex-direction:column;gap:14px}
+  .opt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--text)}
+  .actions{display:flex;justify-content:flex-end;gap:6px;margin-top:18px;padding-top:8px}
+  .btn{font-size:14px;padding:9px 16px;border-radius:20px;color:#0F7C70;font-weight:500}
+  .btn.ghost{color:var(--faint)}
+  .note{margin-top:14px;font-size:12px;color:var(--faint);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>0.4.2 新增的四处弹窗</h1>
+  <p class="lead">尺寸、字号、圆角对齐 Material 3；文案是最终会出现在手机上的原文。下面是静态预览，不是截图。</p>
+
+  <div class="row">
+    <div class="col">
+      <p class="cap">① 证书有问题</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>灵雀</span></div>
+        <div class="page">
+          <div class="url">https://expired.example.com</div>
+          <div class="skeleton"><div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dlg">
+          <h2>这个网站的证书有问题</h2>
+          <p class="host">expired.example.com</p>
+          <p>证书已经过期，网站没有续期。
+
+继续访问会以不加密的状态传输你在这个网站上的内容，包括密码。除非这是你自己搭建的网站，否则不要继续。</p>
+          <div class="actions">
+            <div class="btn ghost">仍要继续</div>
+            <div class="btn">返回</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <p class="cap">② 网页弹窗（prompt 形态）</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>灵雀</span></div>
+        <div class="page">
+          <div class="url">https://example.com/form</div>
+          <div class="skeleton"><div class="bar w60"></div><div class="bar w80"></div><div class="bar w45"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dlg">
+          <h2>example.com</h2>
+          <p>请输入你的昵称，用于在榜单里显示。</p>
+          <div class="input">小雀</div>
+          <div class="check"><div class="box on"></div><span>这个网站不再弹窗</span></div>
+          <div class="actions">
+            <div class="btn ghost">取消</div>
+            <div class="btn">提交</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <p class="cap">③ 清除浏览数据</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>灵雀</span></div>
+        <div class="page">
+          <div class="url">https://www.bing.com</div>
+          <div class="skeleton"><div class="bar w80"></div><div class="bar w60"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dlg">
+          <h2>清除浏览数据</h2>
+          <div class="opts">
+            <div class="opt"><div class="box on"></div><span>Cookie 与站点数据（会让网站退出登录）</span></div>
+            <div class="opt"><div class="box on"></div><span>缓存文件（网页加载会变慢一次）</span></div>
+            <div class="opt"><div class="box"></div><span>浏览历史</span></div>
+          </div>
+          <div class="actions">
+            <div class="btn ghost">取消</div>
+            <div class="btn">清除</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <p class="cap">④ 网页要定位（0.4.2 新增）</p>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>灵雀</span></div>
+        <div class="page">
+          <div class="url">https://map.example.com</div>
+          <div class="skeleton"><div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div></div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dlg">
+          <h2>网页要用你的位置</h2>
+          <p>map.example.com 想获取你的位置，用来显示附近的内容。
+
+位置会发给这个网站，不会保存在本机。</p>
+          <div class="actions">
+            <div class="btn ghost">拒绝</div>
+            <div class="btn">允许</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">「返回」是证书弹窗的默认动作，右侧才是「仍要继续」；清除数据里历史记录默认不勾，避免误删。</p>
+</div></body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>错误页预览</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px;
+    background: #E7EBEE;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
+  }
+  .col { text-align: center; }
+  .cap { font-size: 12px; color: #64748B; margin-bottom: 10px; letter-spacing: .04em; }
+  .phone {
+    width: 340px; height: 600px; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
+    display: flex; align-items: center; justify-content: center; padding: 32px;
+  }
+  .light { background: #F2F6F5; color: #26333A; }
+  .dark  { background: #151A1C; color: #E4EAE8; }
+  .box { max-width: 420px; width: 100%; text-align: center; }
+  h1 { font-size: 19px; font-weight: 500; margin: 0 0 12px; }
+  p { font-size: 14px; line-height: 1.7; margin: 0; }
+  .light p { color: #5A6A67; }
+  .dark  p { color: #9BAAA6; }
+  .url { font-size: 12px; word-break: break-all; margin: 14px 0 26px; }
+  .light .url { color: #8C9A96; }
+  .dark  .url { color: #7C8A86; }
+  a { display: inline-block; text-decoration: none; font-size: 14px; border-radius: 22px; padding: 11px 24px; margin: 0 5px; }
+  .btn { background: #10B3A3; color: #04100E; }
+  .ghost { border: 1px solid #CBD8D4; }
+  .light .ghost { color: #26333A; }
+  .dark  .ghost { border-color: #394643; color: #E4EAE8; }
+</style>
+</head>
+<body>
+
+<div class="col">
+  <div class="cap">浅色</div>
+  <div class="phone light">
+    <div class="box">
+      <h1>网页打不开</h1>
+      <p>找不到这个网站，域名可能拼错了，或者它已经不在了</p>
+      <div class="url">https://www.example-not-exist.com/article/2026/12</div>
+      <a class="btn" href="#">重试</a>
+      <a class="ghost" href="#">回首页</a>
+    </div>
+  </div>
+</div>
+
+<div class="col">
+  <div class="cap">深色</div>
+  <div class="phone dark">
+    <div class="box">
+      <h1>网页打不开</h1>
+      <p>网络似乎断开了，检查一下 Wi-Fi 或流量</p>
+      <div class="url">https://www.example-not-exist.com/article/2026/12</div>
+      <a class="btn" href="#">重试</a>
+      <a class="ghost" href="#">回首页</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

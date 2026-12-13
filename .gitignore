@@ -33,3 +33,7 @@ Thumbs.db
 
 # ---------- 第三方库副本（pip 装出来的，可由 requirements 重建） ----------
 tools/libs/
+
+# ---------- 更新清单 ----------
+# 由 tools/make_manifest.py 现生成，apkUrl 跟着部署环境变，不入库
+version.json

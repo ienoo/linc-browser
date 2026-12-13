@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""doing手机浏览器 · 局域网下载页
+"""灵雀浏览器 · 局域网更新页
 
-手机和电脑在同一个局域网时，浏览器打开提示的地址就能下最新 APK，扫二维码也行。
+手机和电脑在同一个局域网时：
+  - 浏览器打开提示的地址，能扫码/点按钮下最新 APK；
+  - 装了新版浏览器的设备，访问 /version.json 就能走应用内的「在线更新」。
 
 用法：
     python tools/serve.py
@@ -43,7 +45,7 @@ _sha_cache = {}
 
 
 def latest_apk():
-    files = [p for p in ROOT.glob("doing-v*.apk") if p.is_file()]
+    files = [p for p in ROOT.glob("*-v*.apk") if p.is_file()]
     if not files:
         return None
     return max(files, key=lambda p: p.stat().st_mtime)
@@ -58,6 +60,24 @@ def gradle_info():
     vc = re.search(r"versionCode\s+(\d+)", text)
     vn = re.search(r'versionName\s+"([^"]+)"', text)
     return (vn.group(1) if vn else "?", int(vc.group(1)) if vc else 0)
+
+
+def update_notes():
+    """更新说明：有 update-notes.txt 就读它，没有就给一句占位"""
+    try:
+        text = (ROOT / "update-notes.txt").read_text(encoding="utf-8").strip()
+    except OSError:
+        text = ""
+    return text or "本版没有写更新说明。"
+
+
+def min_version_code():
+    """低于这个 versionCode 强制更新；没配就是 0（不强制）"""
+    try:
+        raw = (ROOT / "update-min.txt").read_text(encoding="utf-8").strip()
+        return int(raw)
+    except (OSError, ValueError):
+        return 0
 
 
 def sha256_of(path):
@@ -94,7 +114,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1520">
-<title>doing手机浏览器 {version}</title>
+<title>灵雀浏览器 {version}</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
@@ -144,9 +164,9 @@ PAGE = """<!DOCTYPE html>
 <body>
 <div class="card">
   <div class="head">
-    <div class="logo"><img src="/icon.png" alt="doing"></div>
+    <div class="logo"><img src="/icon.png" alt="Linc"></div>
     <div>
-      <div class="name">doing手机浏览器</div>
+      <div class="name">灵雀浏览器</div>
       <div class="ver">版本 {version} · 更新于 {built}</div>
     </div>
   </div>
@@ -174,7 +194,7 @@ PAGE = """<!DOCTYPE html>
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    server_version = "doing-update/0.1"
+    server_version = "linc-update/0.1"
     protocol_version = "HTTP/1.1"
 
     # ---------------------------------------------------------------- 路由
@@ -200,14 +220,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # ---------------------------------------------------------------- 响应
 
+    def public_host(self):
+        """
+        清单里的绝对地址要用对方真能连上的 host。
+
+        手机通过 192.168.x.x 进来时 Host 就是它，直接采用；
+        本机自己 curl 时 Host 是 127.0.0.1，换成局域网地址才对手机有意义。
+        """
+        host = self.headers.get("Host") or ""
+        if not host or host.startswith("127.") or host.startswith("localhost"):
+            ips = local_ips()
+            host = f"{ips[0] if ips else '127.0.0.1'}:{CHOSEN_PORT}"
+        return host
+
     def page(self, head):
         apk = latest_apk()
         if apk is None:
-            self.send_text(404, "工程里没有 doing-v*.apk，先编译一版", head)
+            self.send_text(404, "工程里没有 *-v*.apk，先编译一版", head)
             return
 
-        host = self.headers.get("Host") or f"127.0.0.1:{CHOSEN_PORT}"
-        addr = f"http://{host}"
+        addr = f"http://{self.public_host()}"
         version, _ = gradle_info()
         content = PAGE.format(
             version=html.escape(version),
@@ -247,21 +279,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     return
 
     def send_version(self, head):
+        """给应用内「在线更新」用的清单，字段要和 Updater.kt 对齐"""
         import json
 
         apk = latest_apk()
         if apk is None:
             self.send_text(404, "no apk", head)
             return
+        host = self.public_host()
         version, version_code = gradle_info()
         body = json.dumps(
             {
-                "name": "doing手机浏览器",
-                "version": version,
                 "versionCode": version_code,
-                "file": APK_ROUTE,
+                "versionName": version,
+                "apkUrl": f"http://{host}{APK_ROUTE}",
                 "size": apk.stat().st_size,
                 "sha256": sha256_of(apk),
+                "notes": update_notes(),
+                "minVersionCode": min_version_code(),
                 "builtAt": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(apk.stat().st_mtime)),
             },
             ensure_ascii=False,
@@ -296,22 +331,34 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 def local_ips():
-    ips = set()
-    try:
-        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
-            ips.add(info[4][0])
-    except OSError:
-        pass
-    # 用手机网段探一下出口地址，跨 VLAN 时这个最准
+    """
+    本机所有可用的 IPv4，出口地址排第一个。
+
+    顺序很关键：装过 VMware/Hyper-V 的机器会有 192.168.217.1 这类虚拟网卡，
+    手机根本连不上。用一次 UDP 探测拿到实际出口地址，把它顶到最前面，
+    清单里自动填的 apkUrl 才不会指向一张连不通的网卡。
+    """
+    egress = None
     for probe in ("192.168.10.101", "8.8.8.8"):
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.connect((probe, 80))
-            ips.add(s.getsockname()[0])
+            ip = s.getsockname()[0]
             s.close()
+            if egress is None and not ip.startswith("127."):
+                egress = ip
         except OSError:
             pass
-    return sorted(i for i in ips if not i.startswith("127."))
+
+    found = set()
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            found.add(info[4][0])
+    except OSError:
+        pass
+    found = {ip for ip in found if not ip.startswith("127.")}
+
+    return ([egress] if egress else []) + sorted(found - {egress})
 
 
 def main():
@@ -319,7 +366,7 @@ def main():
 
     apk = latest_apk()
     if apk is None:
-        print("工程目录里没有 doing-v*.apk，先编译一版再来。")
+        print("工程目录里没有 *-v*.apk，先编译一版再来。")
         return
 
     socketserver.ThreadingTCPServer.allow_reuse_address = True
@@ -338,17 +385,25 @@ def main():
 
     version, version_code = gradle_info()
     print()
-    print("  doing手机浏览器 · 更新下载页")
+    print("  灵雀浏览器 · 局域网更新页")
     print("  " + "-" * 46)
     print(f"  包名  {apk.name}")
     print(f"  版本  {version}  (versionCode {version_code})")
     print(f"  大小  {human_size(apk.stat().st_size)}")
     print(f"  时间  {time.strftime('%Y-%m-%d %H:%M', time.localtime(apk.stat().st_mtime))}")
     print("  " + "-" * 46)
-    for ip in local_ips():
+    ips = local_ips()
+    for ip in ips:
         print(f"  手机打开   http://{ip}:{CHOSEN_PORT}")
+    if ips:
+        print()
+        print("  应用内更新清单（填进 gradle.properties）")
+        print(f"  LINC_UPDATE_MANIFEST_URL=http://{ips[0]}:{CHOSEN_PORT}/version.json")
     if CHOSEN_PORT == 8077:
         print("  注意   8077 需要防火墙放行，手机连不上就换回默认端口")
+    print("  " + "-" * 46)
+    print("  强制更新  在 update-min.txt 里写最低 versionCode")
+    print("  更新说明  写 update-notes.txt，会原样显示在更新弹窗里")
     print("  " + "-" * 46)
     print("  Ctrl+C 停止")
     print()

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵雀浏览器 · Linc</title>
+<meta name="description" content="灵雀浏览器，一个安静、轻快的 Android 浏览器。不含广告与统计 SDK。">
+<meta name="theme-color" content="#F2F6F5">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --paper: #F2F6F5;
+    --card: #FFFFFF;
+    --ink: #0E2B29;
+    --ink-2: #5B7A76;
+    --ink-3: #8CA5A1;
+    --teal: #12A594;
+    --teal-deep: #0B7A6E;
+    --mint: #3DE8AE;
+    --mint-soft: #E7F7F1;
+    --orange: #F5B94D;
+    --shadow: 0 2px 10px rgba(14, 43, 41, .05), 0 12px 32px rgba(14, 43, 41, .04);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(242, 246, 245, .82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 60px;
+  }
+
+  .bar img {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .brand {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+
+  .brand em {
+    font-style: normal;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-left: 6px;
+    font-size: 13px;
+  }
+
+  .bar .spacer { flex: 1; }
+
+  .bar .mini {
+    font-size: 13px;
+    color: var(--teal-deep);
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(18, 165, 148, .1);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    text-align: center;
+    padding: 56px 0 20px;
+    background: radial-gradient(120% 76% at 50% -14%, #DCF2EB 0%, rgba(242, 246, 245, 0) 62%);
+  }
+
+  .hero-mark {
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 26px;
+    border-radius: 26px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-mark img {
+    width: 84px;
+    height: 84px;
+    display: block;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 6vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    font-weight: 700;
+  }
+
+  .lede {
+    margin: 0 auto;
+    max-width: 460px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  .dl { margin-top: 32px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 208px;
+    padding: 15px 28px;
+    border-radius: 16px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    box-shadow: 0 6px 18px rgba(18, 165, 148, .26);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  .btn:hover {
+    background: var(--teal-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(18, 165, 148, .3);
+  }
+
+  .btn:active { transform: translateY(0); }
+
+  .btn svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .meta {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    min-height: 20px;
+  }
+
+  .meta b { color: var(--ink-2); font-weight: 600; }
+
+  .hint {
+    margin: 22px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 区块标题 ---------- */
+  section { padding: 52px 0; }
+
+  h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+    letter-spacing: -.01em;
+    font-weight: 650;
+  }
+
+  /* ---------- 特性 ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(14, 43, 41, .07), 0 18px 40px rgba(14, 43, 41, .06);
+  }
+
+  .ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--mint-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .ico svg {
+    width: 21px;
+    height: 21px;
+    stroke: var(--teal);
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    font-weight: 650;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  /* ---------- 更新日志 ---------- */
+  .release {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 26px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .rel-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .ver {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+
+  .tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--teal-deep);
+    background: var(--mint-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .date {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  #relNotes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #relNotes li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 7px;
+  }
+
+  #relNotes li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--mint);
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer {
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .foot img {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    display: block;
+    opacity: .9;
+  }
+
+  .foot .dot { color: var(--mint); }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding: 38px 0 8px; }
+    section { padding: 40px 0; }
+    .release { padding: 22px 20px 18px; }
+    /* 窄屏下版本号、标签、日期排不进一行，让日期独占一行，别被挤成省略号 */
+    .date { width: 100%; margin-left: 0; margin-top: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <img src="icon.png" alt="">
+    <span class="brand">灵雀浏览器<em>Linc</em></span>
+    <span class="spacer"></span>
+    <a class="mini" href="#download">下载</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="download">
+    <div class="wrap">
+      <div class="hero-mark"><img src="icon.png" alt="灵雀浏览器图标"></div>
+      <h1>灵雀浏览器</h1>
+      <p class="lede">一个安静、轻快的 Android 浏览器。打开就上网，没有弹窗，没有推荐流。</p>
+
+      <div class="dl">
+        <a class="btn" id="dlBtn" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v11"/>
+            <path d="m7.5 10 4.5 4.5 4.5-4.5"/>
+            <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+          </svg>
+          <span>下载 Android 版</span>
+        </a>
+        <p class="meta" id="dlMeta">正在读取版本信息…</p>
+        <p class="hint">首次安装需在系统设置里允许「安装未知来源应用」。iOS 版仍在开发中。</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>该有的都有，不该有的没有</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 4.5 13.5H10l-1 8.5L19.5 10H14l-1-8Z"/>
+            </svg>
+          </div>
+          <h3>轻快启动</h3>
+          <p>复用系统内核，装完就能用，不常驻后台、不抢内存。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+            </svg>
+          </div>
+          <h3>夜间阅读</h3>
+          <p>一键把网页压成深色，晚上躺床上刷字不刺眼。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+            </svg>
+          </div>
+          <h3>首页宫格</h3>
+          <p>常用站点一点就到，长按可以自己增删排序。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"/>
+              <path d="m16 16 4.5 4.5"/>
+            </svg>
+          </div>
+          <h3>页内查找</h3>
+          <p>长文里找一句话，不用一屏一屏地往下滑。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 13.5 14 19l5.5-14-14 5.5 3.5 3Z"/>
+            </svg>
+          </div>
+          <h3>随手分享</h3>
+          <p>当前页直接发出去，也能丢给别的应用打开。</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v10"/>
+              <path d="m8 9.5 4 4 4-4"/>
+              <path d="M4.5 16.5v3h15v-3"/>
+            </svg>
+          </div>
+          <h3>下载管理</h3>
+          <p>断点续传、下载列表，装包直通系统安装器。</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>更新了些什么</h2>
+      <div class="release">
+        <div class="rel-head">
+          <span class="ver" id="relVer">最新版本</span>
+          <span class="tag">Android</span>
+          <span class="date" id="relDate"></span>
+        </div>
+        <ul id="relNotes"><li>正在获取更新说明…</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="icon.png" alt="">
+    <span>灵雀浏览器 Linc</span>
+    <span class="dot">·</span>
+    <span>不含广告与统计 SDK</span>
+  </div>
+</footer>
+
+<script>
+  // 版本信息全部来自更新清单，官网不存第二份数据源。
+  // 发新版只要把 version.json 换掉，这里自动跟着走。
+  (function () {
+    var btn = document.getElementById('dlBtn');
+    var meta = document.getElementById('dlMeta');
+    var relVer = document.getElementById('relVer');
+    var relDate = document.getElementById('relDate');
+    var relNotes = document.getElementById('relNotes');
+
+    function size(bytes) {
+      if (!bytes) return '';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    fetch('version.json', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (m) {
+        var file = (m.apkUrl || '').split('/').pop();
+        if (file) {
+          // 用相对路径下载：不管从公网域名还是内网 IP 打开，都走当前这个源
+          btn.href = 'apk/' + encodeURIComponent(file);
+          btn.setAttribute('download', file);
+        }
+
+        var parts = [];
+        if (m.versionName) parts.push('v' + m.versionName);
+        if (m.size) parts.push(size(m.size));
+        meta.innerHTML = parts.length
+          ? '当前版本 <b>' + parts.join('</b> · <b>') + '</b>'
+          : '版本信息暂缺';
+
+        if (m.versionName) relVer.textContent = 'v' + m.versionName;
+        if (m.builtAt) relDate.textContent = m.builtAt;
+
+        var notes = (m.notes || '').split('\n')
+          .map(function (s) { return s.replace(/^[·\-–\s]+/, '').trim(); })
+          .filter(Boolean);
+
+        if (notes.length) {
+          relNotes.innerHTML = notes.map(function (n) {
+            var d = document.createElement('li');
+            d.textContent = n;
+            return d.outerHTML;
+          }).join('');
+        } else {
+          var li = document.createElement('li');
+          li.textContent = '这一版主要是细节打磨。';
+          relNotes.replaceChildren(li);
+        }
+      })
+      .catch(function () {
+        // 清单拉不到时别把页面搞死，留一条能用的兜底路径
+        meta.textContent = '版本信息获取失败，可直接访问 /apk/ 目录下载';
+        relNotes.innerHTML = '<li>更新说明暂时取不到。</li>';
+      });
+  })();
+</script>
+
+</body>
+</html>

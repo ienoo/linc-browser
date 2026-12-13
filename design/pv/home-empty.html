@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灵雀浏览器</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #111318;
+    --sub: #6b7280;
+    --card: #f3f4f6;
+    --line: #e6e8eb;
+    --brand: #1f6feb;
+    --danger: #e5484d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d12;
+      --fg: #f2f4f8;
+      --sub: #8b93a7;
+      --card: #171a22;
+      --line: #252a35;
+      --brand: #4c8dff;
+      --danger: #ff6369;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 92px 24px 48px; }
+  .logo {
+    font-size: 25px; font-weight: 600; letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .tag { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 38px; }
+  form {
+    display: flex; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 26px; height: 52px; padding: 0 6px 0 18px;
+  }
+  input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    color: var(--fg); font-size: 16px; height: 100%;
+  }
+  input::placeholder { color: var(--sub); }
+  button {
+    border: 0; background: var(--brand); color: #fff;
+    border-radius: 20px; height: 40px; padding: 0 17px;
+    font-size: 14px; font-weight: 500;
+  }
+  button:active { opacity: .82; }
+  .gridbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 34px 2px 10px; font-size: 12px; color: var(--sub);
+  }
+  .gridbar button {
+    background: transparent; color: var(--sub);
+    height: auto; padding: 3px 8px; font-size: 12px; font-weight: 400;
+    border-radius: 9px;
+  }
+  .gridbar button:active { background: var(--card); }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  a.site {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 74px; gap: 7px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--fg); text-decoration: none; font-size: 13px;
+    -webkit-touch-callout: none;
+  }
+  a.site:active { background: var(--line); }
+  a.site .name {
+    max-width: 100%; padding: 0 6px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .mark {
+    width: 24px; height: 24px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 600; flex: none;
+  }
+  a.site.add .mark { background: var(--line); color: var(--sub); font-weight: 400; }
+  .del {
+    display: none; position: absolute; top: -7px; right: -7px;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: var(--danger); color: #fff;
+    font-size: 14px; line-height: 19px; text-align: center;
+    border: 2px solid var(--bg);
+  }
+  body.editing .del { display: block; }
+  body.editing a.site { border-color: var(--line); }
+  .empty {
+    grid-column: 1 / -1; padding: 20px 0;
+    font-size: 13px; color: var(--sub); text-align: center;
+  }
+  .foot {
+    margin-top: 44px; text-align: center;
+    font-size: 12px; color: var(--sub);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">灵雀浏览器</div>
+  <div class="tag">没有开屏，没有摇一摇</div>
+
+  <form onsubmit="return go(event)">
+    <input id="q" type="text" placeholder="搜索或输入网址" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button type="submit">前往</button>
+  </form>
+
+  <div class="gridbar">
+    <span>常用</span>
+    <button id="editBtn" type="button" onclick="toggleEdit()">编辑</button>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">灵雀浏览器 0.4</div>
+</div>
+
+<script>
+var grid = document.getElementById('grid');
+var editBtn = document.getElementById('editBtn');
+var bookmarks = [];
+
+function initial(title, url) {
+  var t = String(title || '').trim();
+  if (t) {
+    var first = t.charAt(0);
+    return /[a-z]/i.test(first) ? first.toUpperCase() : first;
+  }
+  var host = '';
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { host = ''; }
+  return host ? host.charAt(0).toUpperCase() : '·';
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function render(list) {
+  bookmarks = Array.isArray(list) ? list : [];
+  var html = '';
+  for (var i = 0; i < bookmarks.length; i++) {
+    var b = bookmarks[i];
+    html += '<a class="site" href="' + escapeHtml(b.url) + '" data-id="' + b.id + '">'
+      + '<span class="del" onclick="removeBookmark(event,' + b.id + ')">×</span>'
+      + '<span class="mark">' + escapeHtml(initial(b.title, b.url)) + '</span>'
+      + '<span class="name">' + escapeHtml(b.title || b.url) + '</span>'
+      + '</a>';
+  }
+  if (bookmarks.length === 0) {
+    html += '<div class="empty">还没有书签，打开网页后用菜单「加书签」添加</div>';
+  }
+  html += '<a class="site add" href="javascript:addHint()">'
+    + '<span class="mark">＋</span><span class="name">添加</span></a>';
+  grid.innerHTML = html;
+}
+
+function toggleEdit() {
+  var editing = document.body.classList.toggle('editing');
+  editBtn.textContent = editing ? '完成' : '编辑';
+}
+
+function removeBookmark(event, id) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (window.LincHome && LincHome.removeBookmark) {
+    LincHome.removeBookmark(id);
+  }
+}
+
+function addHint() {
+  if (window.LincHome && LincHome.addHint) {
+    LincHome.addHint();
+  }
+}
+
+// 原生侧删除完成后回灌最新列表
+window.LincBookmarks = render;
+
+function go(e) {
+  e.preventDefault();
+  var v = document.getElementById('q').value.trim();
+  if (!v) return false;
+  if (/^https?:\/\//i.test(v)) {
+    location.href = v;
+  } else if (v.indexOf('.') > -1 && v.indexOf(' ') === -1) {
+    location.href = 'https://' + v;
+  } else {
+    location.href = 'https://www.bing.com/search?q=' + encodeURIComponent(v);
+  }
+  return false;
+}
+
+// 原生桥在就等它灌数据（避免先画一版空白再被替换）；不在才自己画个空宫格兜底
+render([]);
+</script>
+</body>
+</html>

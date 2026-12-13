@@ -62,23 +62,19 @@ object DownloadOpener {
     }
 
     fun install(context: Context, entry: DownloadEntry): InstallResult {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-            !context.packageManager.canRequestPackageInstalls()
-        ) {
-            // 引导用户给本应用开「安装未知应用」，回来再点一次安装
-            try {
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                        Uri.parse("package:" + context.packageName)
-                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            } catch (_: Exception) {
-            }
-            return InstallResult.NEED_PERMISSION
-        }
-
+        if (!canInstall(context)) return InstallResult.NEED_PERMISSION
         val apk = materializeApk(context, entry) ?: return InstallResult.FAILED
+        return installApkFile(context, apk)
+    }
+
+    /**
+     * 直接安装缓存里已就绪的 apk 文件 —— 在线更新下载完之后走这里。
+     *
+     * 前提是文件已经在本应用私有目录里（cache/update 之类），
+     * 经过 FileProvider 换成 content:// 再交给系统安装器。
+     */
+    fun installApkFile(context: Context, apk: File): InstallResult {
+        if (!canInstall(context)) return InstallResult.NEED_PERMISSION
         val uri = fileUri(context, apk) ?: return InstallResult.FAILED
         return try {
             context.startActivity(
@@ -92,6 +88,26 @@ object DownloadOpener {
         } catch (_: Exception) {
             InstallResult.FAILED
         }
+    }
+
+    /**
+     * 有没有「安装未知应用」的资格；没有就顺手把设置页顶到用户脸上。
+     *
+     * 安装器的权限归系统管，给不了就只能引导 —— 用户回来后还得再点一次安装。
+     */
+    private fun canInstall(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
+        if (context.packageManager.canRequestPackageInstalls()) return true
+        try {
+            context.startActivity(
+                Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + context.packageName)
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (_: Exception) {
+        }
+        return false
     }
 
     fun share(context: Context, entry: DownloadEntry): Boolean {

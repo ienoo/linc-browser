@@ -3,6 +3,10 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// 在线更新的清单地址。改 gradle.properties 里的 LINC_UPDATE_MANIFEST_URL 就能换，
+// 不用动代码；留空则整条更新链路休眠（菜单点下去会提示还没配）。
+def updateManifestUrl = (project.findProperty('LINC_UPDATE_MANIFEST_URL') ?: '').toString()
+
 android {
     namespace 'com.doing.browser'
     compileSdk 35
@@ -11,8 +15,10 @@ android {
         applicationId "com.doing.browser"
         minSdk 26
         targetSdk 35
-        versionCode 5
-        versionName "0.3.0"
+        versionCode 10
+        versionName "0.5.1"
+
+        buildConfigField "String", "UPDATE_MANIFEST_URL", "\"${updateManifestUrl}\""
     }
 
     buildTypes {
@@ -37,6 +43,8 @@ android {
 
     buildFeatures {
         viewBinding true
+        // 更新源地址走 BuildConfig，AGP 8 起默认关闭，得显式打开
+        buildConfig true
     }
 }
 
@@ -45,6 +53,8 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'com.google.android.material:material:1.12.0'
     implementation 'androidx.webkit:webkit:1.12.0'
+    // 下拉刷新：只做容器，滚动判断交给 SwipeRefreshLayout 自己
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 
     // 扫一扫：CameraX 负责取景，ZXing 只做纯解码（不带界面），UI 由本工程自己画
     implementation 'androidx.camera:camera-core:1.3.4'

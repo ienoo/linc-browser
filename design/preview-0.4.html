@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>灵雀浏览器 0.4 界面预览</title>
+<style>
+  :root{
+    --bg:#F6F7F9; --fg:#111318; --sub:#6B7280; --line:#E3E6EA;
+    --card:#FFFFFF; --brand:#10B3A3; --danger:#E5484D;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0E1116;--fg:#EDF1F5;--sub:#8B93A7;--line:#232A33;--card:#171C23;--brand:#2BC9B7;--danger:#FF6369;}
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:32px 24px 48px;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  h1{font-size:17px;font-weight:600;margin:0 0 6px;}
+  .lead{font-size:13px;color:var(--sub);margin:0 0 26px;line-height:1.7;}
+  .row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;}
+  .item{width:318px;}
+  .cap{font-size:12px;color:var(--sub);margin:0 0 8px;letter-spacing:.2px;}
+  .phone{
+    width:318px;height:600px;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);background:var(--card);
+    box-shadow:0 8px 24px rgba(16,24,32,.10), 0 1px 2px rgba(16,24,32,.06);
+  }
+  iframe{width:318px;height:600px;border:0;display:block;}
+
+  /* 查找条示意：仿原生工具栏 + 展开的查找行 */
+  .mockbar{display:flex;align-items:center;gap:6px;height:48px;padding:0 6px;border-bottom:1px solid var(--line);}
+  .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:15px;}
+  .url{flex:1;height:34px;border-radius:19px;background:#F0F2F5;color:var(--sub);font-size:12px;
+       display:flex;align-items:center;padding:0 12px;}
+  .findbar{display:flex;align-items:center;gap:8px;height:46px;padding:0 8px;border-bottom:1px solid var(--line);}
+  .inputbox{flex:1;height:34px;border-radius:19px;background:#F0F2F5;font-size:13px;
+            display:flex;align-items:center;padding:0 12px;color:var(--fg);}
+  .caret{display:inline-block;width:1.5px;height:15px;background:var(--brand);margin-left:1px;vertical-align:-2px;}
+  .count{font-size:12px;color:var(--sub);min-width:34px;text-align:center;}
+  .page{padding:18px 16px;}
+  .ln{height:9px;border-radius:5px;background:#EDF0F3;margin-bottom:11px;}
+  .ln.w1{width:62%;height:13px;background:#E2E6EA;}
+  .ln.w2{width:100%;} .ln.w3{width:88%;} .ln.w4{width:94%;} .ln.w5{width:54%;}
+  .hl{background:rgba(16,179,163,.28);border-radius:3px;}
+</style>
+</head>
+<body>
+<h1>灵雀浏览器 0.4 · 界面变化</h1>
+<p class="lead">首页宫格改成本机书签驱动：可编辑、可删除、可添加。查找条是新增的第二行，只在需要时出现。</p>
+
+<div class="row">
+  <div class="item">
+    <div class="cap">首页 · 正常态（8 个书签）</div>
+    <div class="phone"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;灵雀浏览器&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --bg: #ffffff;
+    --fg: #111318;
+    --sub: #6b7280;
+    --card: #f3f4f6;
+    --line: #e6e8eb;
+    --brand: #1f6feb;
+    --danger: #e5484d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d12;
+      --fg: #f2f4f8;
+      --sub: #8b93a7;
+      --card: #171a22;
+      --line: #252a35;
+      --brand: #4c8dff;
+      --danger: #ff6369;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 92px 24px 48px; }
+  .logo {
+    font-size: 25px; font-weight: 600; letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .tag { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 38px; }
+  form {
+    display: flex; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 26px; height: 52px; padding: 0 6px 0 18px;
+  }
+  input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    color: var(--fg); font-size: 16px; height: 100%;
+  }
+  input::placeholder { color: var(--sub); }
+  button {
+    border: 0; background: var(--brand); color: #fff;
+    border-radius: 20px; height: 40px; padding: 0 17px;
+    font-size: 14px; font-weight: 500;
+  }
+  button:active { opacity: .82; }
+  .gridbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 34px 2px 10px; font-size: 12px; color: var(--sub);
+  }
+  .gridbar button {
+    background: transparent; color: var(--sub);
+    height: auto; padding: 3px 8px; font-size: 12px; font-weight: 400;
+    border-radius: 9px;
+  }
+  .gridbar button:active { background: var(--card); }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  a.site {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 74px; gap: 7px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--fg); text-decoration: none; font-size: 13px;
+    -webkit-touch-callout: none;
+  }
+  a.site:active { background: var(--line); }
+  a.site .name {
+    max-width: 100%; padding: 0 6px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .mark {
+    width: 24px; height: 24px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 600; flex: none;
+  }
+  a.site.add .mark { background: var(--line); color: var(--sub); font-weight: 400; }
+  .del {
+    display: none; position: absolute; top: -7px; right: -7px;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: var(--danger); color: #fff;
+    font-size: 14px; line-height: 19px; text-align: center;
+    border: 2px solid var(--bg);
+  }
+  body.editing .del { display: block; }
+  body.editing a.site { border-color: var(--line); }
+  .empty {
+    grid-column: 1 / -1; padding: 20px 0;
+    font-size: 13px; color: var(--sub); text-align: center;
+  }
+  .foot {
+    margin-top: 44px; text-align: center;
+    font-size: 12px; color: var(--sub);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;logo&quot;&gt;灵雀浏览器&lt;/div&gt;
+  &lt;div class=&quot;tag&quot;&gt;没有开屏，没有摇一摇&lt;/div&gt;
+
+  &lt;form onsubmit=&quot;return go(event)&quot;&gt;
+    &lt;input id=&quot;q&quot; type=&quot;text&quot; placeholder=&quot;搜索或输入网址&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;前往&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;div class=&quot;gridbar&quot;&gt;
+    &lt;span&gt;常用&lt;/span&gt;
+    &lt;button id=&quot;editBtn&quot; type=&quot;button&quot; onclick=&quot;toggleEdit()&quot;&gt;编辑&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;灵雀浏览器 0.4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+var grid = document.getElementById(&#x27;grid&#x27;);
+var editBtn = document.getElementById(&#x27;editBtn&#x27;);
+var bookmarks = [];
+
+function initial(title, url) {
+  var t = String(title || &#x27;&#x27;).trim();
+  if (t) {
+    var first = t.charAt(0);
+    return /[a-z]/i.test(first) ? first.toUpperCase() : first;
+  }
+  var host = &#x27;&#x27;;
+  try { host = new URL(url).hostname.replace(/^www\./, &#x27;&#x27;); } catch (e) { host = &#x27;&#x27;; }
+  return host ? host.charAt(0).toUpperCase() : &#x27;·&#x27;;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? &#x27;&#x27; : s)
+    .replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;)
+    .replace(/&gt;/g, &#x27;&amp;gt;&#x27;).replace(/&quot;/g, &#x27;&amp;quot;&#x27;);
+}
+
+function render(list) {
+  bookmarks = Array.isArray(list) ? list : [];
+  var html = &#x27;&#x27;;
+  for (var i = 0; i &lt; bookmarks.length; i++) {
+    var b = bookmarks[i];
+    html += &#x27;&lt;a class=&quot;site&quot; href=&quot;&#x27; + escapeHtml(b.url) + &#x27;&quot; data-id=&quot;&#x27; + b.id + &#x27;&quot;&gt;&#x27;
+      + &#x27;&lt;span class=&quot;del&quot; onclick=&quot;removeBookmark(event,&#x27; + b.id + &#x27;)&quot;&gt;×&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;mark&quot;&gt;&#x27; + escapeHtml(initial(b.title, b.url)) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;name&quot;&gt;&#x27; + escapeHtml(b.title || b.url) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;/a&gt;&#x27;;
+  }
+  if (bookmarks.length === 0) {
+    html += &#x27;&lt;div class=&quot;empty&quot;&gt;还没有书签，打开网页后用菜单「加书签」添加&lt;/div&gt;&#x27;;
+  }
+  html += &#x27;&lt;a class=&quot;site add&quot; href=&quot;javascript:addHint()&quot;&gt;&#x27;
+    + &#x27;&lt;span class=&quot;mark&quot;&gt;＋&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;添加&lt;/span&gt;&lt;/a&gt;&#x27;;
+  grid.innerHTML = html;
+}
+
+function toggleEdit() {
+  var editing = document.body.classList.toggle(&#x27;editing&#x27;);
+  editBtn.textContent = editing ? &#x27;完成&#x27; : &#x27;编辑&#x27;;
+}
+
+function removeBookmark(event, id) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (window.LincHome &amp;&amp; LincHome.removeBookmark) {
+    LincHome.removeBookmark(id);
+  }
+}
+
+function addHint() {
+  if (window.LincHome &amp;&amp; LincHome.addHint) {
+    LincHome.addHint();
+  }
+}
+
+// 原生侧删除完成后回灌最新列表
+window.LincBookmarks = render;
+
+function go(e) {
+  e.preventDefault();
+  var v = document.getElementById(&#x27;q&#x27;).value.trim();
+  if (!v) return false;
+  if (/^https?:\/\//i.test(v)) {
+    location.href = v;
+  } else if (v.indexOf(&#x27;.&#x27;) &gt; -1 &amp;&amp; v.indexOf(&#x27; &#x27;) === -1) {
+    location.href = &#x27;https://&#x27; + v;
+  } else {
+    location.href = &#x27;https://www.bing.com/search?q=&#x27; + encodeURIComponent(v);
+  }
+  return false;
+}
+
+// 原生桥在就等它灌数据（避免先画一版空白再被替换）；不在才自己画个空宫格兜底
+render([
+  {&quot;id&quot;:1,&quot;url&quot;:&quot;https://www.bing.com&quot;,&quot;title&quot;:&quot;必应&quot;},
+  {&quot;id&quot;:2,&quot;url&quot;:&quot;https://www.zhihu.com&quot;,&quot;title&quot;:&quot;知乎&quot;},
+  {&quot;id&quot;:3,&quot;url&quot;:&quot;https://www.bilibili.com&quot;,&quot;title&quot;:&quot;哔哩哔哩&quot;},
+  {&quot;id&quot;:4,&quot;url&quot;:&quot;https://weibo.com&quot;,&quot;title&quot;:&quot;微博&quot;},
+  {&quot;id&quot;:5,&quot;url&quot;:&quot;https://github.com&quot;,&quot;title&quot;:&quot;GitHub&quot;},
+  {&quot;id&quot;:6,&quot;url&quot;:&quot;https://www.baidu.com&quot;,&quot;title&quot;:&quot;百度&quot;},
+  {&quot;id&quot;:7,&quot;url&quot;:&quot;https://www.zhihu.com/column/xxx&quot;,&quot;title&quot;:&quot;前端日拱一卒&quot;},
+  {&quot;id&quot;:8,&quot;url&quot;:&quot;https://developer.android.com&quot;,&quot;title&quot;:&quot;Android 开发者&quot;}
+]);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+  </div>
+
+  <div class="item">
+    <div class="cap">首页 · 编辑态（点「编辑」，每格右上角出现 ×）</div>
+    <div class="phone"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;灵雀浏览器&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --bg: #ffffff;
+    --fg: #111318;
+    --sub: #6b7280;
+    --card: #f3f4f6;
+    --line: #e6e8eb;
+    --brand: #1f6feb;
+    --danger: #e5484d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d12;
+      --fg: #f2f4f8;
+      --sub: #8b93a7;
+      --card: #171a22;
+      --line: #252a35;
+      --brand: #4c8dff;
+      --danger: #ff6369;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 92px 24px 48px; }
+  .logo {
+    font-size: 25px; font-weight: 600; letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .tag { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 38px; }
+  form {
+    display: flex; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 26px; height: 52px; padding: 0 6px 0 18px;
+  }
+  input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    color: var(--fg); font-size: 16px; height: 100%;
+  }
+  input::placeholder { color: var(--sub); }
+  button {
+    border: 0; background: var(--brand); color: #fff;
+    border-radius: 20px; height: 40px; padding: 0 17px;
+    font-size: 14px; font-weight: 500;
+  }
+  button:active { opacity: .82; }
+  .gridbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 34px 2px 10px; font-size: 12px; color: var(--sub);
+  }
+  .gridbar button {
+    background: transparent; color: var(--sub);
+    height: auto; padding: 3px 8px; font-size: 12px; font-weight: 400;
+    border-radius: 9px;
+  }
+  .gridbar button:active { background: var(--card); }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  a.site {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 74px; gap: 7px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--fg); text-decoration: none; font-size: 13px;
+    -webkit-touch-callout: none;
+  }
+  a.site:active { background: var(--line); }
+  a.site .name {
+    max-width: 100%; padding: 0 6px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .mark {
+    width: 24px; height: 24px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 600; flex: none;
+  }
+  a.site.add .mark { background: var(--line); color: var(--sub); font-weight: 400; }
+  .del {
+    display: none; position: absolute; top: -7px; right: -7px;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: var(--danger); color: #fff;
+    font-size: 14px; line-height: 19px; text-align: center;
+    border: 2px solid var(--bg);
+  }
+  body.editing .del { display: block; }
+  body.editing a.site { border-color: var(--line); }
+  .empty {
+    grid-column: 1 / -1; padding: 20px 0;
+    font-size: 13px; color: var(--sub); text-align: center;
+  }
+  .foot {
+    margin-top: 44px; text-align: center;
+    font-size: 12px; color: var(--sub);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;logo&quot;&gt;灵雀浏览器&lt;/div&gt;
+  &lt;div class=&quot;tag&quot;&gt;没有开屏，没有摇一摇&lt;/div&gt;
+
+  &lt;form onsubmit=&quot;return go(event)&quot;&gt;
+    &lt;input id=&quot;q&quot; type=&quot;text&quot; placeholder=&quot;搜索或输入网址&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;前往&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;div class=&quot;gridbar&quot;&gt;
+    &lt;span&gt;常用&lt;/span&gt;
+    &lt;button id=&quot;editBtn&quot; type=&quot;button&quot; onclick=&quot;toggleEdit()&quot;&gt;编辑&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;灵雀浏览器 0.4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+var grid = document.getElementById(&#x27;grid&#x27;);
+var editBtn = document.getElementById(&#x27;editBtn&#x27;);
+var bookmarks = [];
+
+function initial(title, url) {
+  var t = String(title || &#x27;&#x27;).trim();
+  if (t) {
+    var first = t.charAt(0);
+    return /[a-z]/i.test(first) ? first.toUpperCase() : first;
+  }
+  var host = &#x27;&#x27;;
+  try { host = new URL(url).hostname.replace(/^www\./, &#x27;&#x27;); } catch (e) { host = &#x27;&#x27;; }
+  return host ? host.charAt(0).toUpperCase() : &#x27;·&#x27;;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? &#x27;&#x27; : s)
+    .replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;)
+    .replace(/&gt;/g, &#x27;&amp;gt;&#x27;).replace(/&quot;/g, &#x27;&amp;quot;&#x27;);
+}
+
+function render(list) {
+  bookmarks = Array.isArray(list) ? list : [];
+  var html = &#x27;&#x27;;
+  for (var i = 0; i &lt; bookmarks.length; i++) {
+    var b = bookmarks[i];
+    html += &#x27;&lt;a class=&quot;site&quot; href=&quot;&#x27; + escapeHtml(b.url) + &#x27;&quot; data-id=&quot;&#x27; + b.id + &#x27;&quot;&gt;&#x27;
+      + &#x27;&lt;span class=&quot;del&quot; onclick=&quot;removeBookmark(event,&#x27; + b.id + &#x27;)&quot;&gt;×&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;mark&quot;&gt;&#x27; + escapeHtml(initial(b.title, b.url)) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;name&quot;&gt;&#x27; + escapeHtml(b.title || b.url) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;/a&gt;&#x27;;
+  }
+  if (bookmarks.length === 0) {
+    html += &#x27;&lt;div class=&quot;empty&quot;&gt;还没有书签，打开网页后用菜单「加书签」添加&lt;/div&gt;&#x27;;
+  }
+  html += &#x27;&lt;a class=&quot;site add&quot; href=&quot;javascript:addHint()&quot;&gt;&#x27;
+    + &#x27;&lt;span class=&quot;mark&quot;&gt;＋&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;添加&lt;/span&gt;&lt;/a&gt;&#x27;;
+  grid.innerHTML = html;
+}
+
+function toggleEdit() {
+  var editing = document.body.classList.toggle(&#x27;editing&#x27;);
+  editBtn.textContent = editing ? &#x27;完成&#x27; : &#x27;编辑&#x27;;
+}
+
+function removeBookmark(event, id) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (window.LincHome &amp;&amp; LincHome.removeBookmark) {
+    LincHome.removeBookmark(id);
+  }
+}
+
+function addHint() {
+  if (window.LincHome &amp;&amp; LincHome.addHint) {
+    LincHome.addHint();
+  }
+}
+
+// 原生侧删除完成后回灌最新列表
+window.LincBookmarks = render;
+
+function go(e) {
+  e.preventDefault();
+  var v = document.getElementById(&#x27;q&#x27;).value.trim();
+  if (!v) return false;
+  if (/^https?:\/\//i.test(v)) {
+    location.href = v;
+  } else if (v.indexOf(&#x27;.&#x27;) &gt; -1 &amp;&amp; v.indexOf(&#x27; &#x27;) === -1) {
+    location.href = &#x27;https://&#x27; + v;
+  } else {
+    location.href = &#x27;https://www.bing.com/search?q=&#x27; + encodeURIComponent(v);
+  }
+  return false;
+}
+
+// 原生桥在就等它灌数据（避免先画一版空白再被替换）；不在才自己画个空宫格兜底
+render([
+  {&quot;id&quot;:1,&quot;url&quot;:&quot;https://www.bing.com&quot;,&quot;title&quot;:&quot;必应&quot;},
+  {&quot;id&quot;:2,&quot;url&quot;:&quot;https://www.zhihu.com&quot;,&quot;title&quot;:&quot;知乎&quot;},
+  {&quot;id&quot;:3,&quot;url&quot;:&quot;https://www.bilibili.com&quot;,&quot;title&quot;:&quot;哔哩哔哩&quot;},
+  {&quot;id&quot;:4,&quot;url&quot;:&quot;https://weibo.com&quot;,&quot;title&quot;:&quot;微博&quot;},
+  {&quot;id&quot;:5,&quot;url&quot;:&quot;https://github.com&quot;,&quot;title&quot;:&quot;GitHub&quot;},
+  {&quot;id&quot;:6,&quot;url&quot;:&quot;https://www.baidu.com&quot;,&quot;title&quot;:&quot;百度&quot;},
+  {&quot;id&quot;:7,&quot;url&quot;:&quot;https://www.zhihu.com/column/xxx&quot;,&quot;title&quot;:&quot;前端日拱一卒&quot;},
+  {&quot;id&quot;:8,&quot;url&quot;:&quot;https://developer.android.com&quot;,&quot;title&quot;:&quot;Android 开发者&quot;}
+]);
+setTimeout(function(){ toggleEdit(); }, 30);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+  </div>
+
+  <div class="item">
+    <div class="cap">首页 · 清空后（引导怎么加回来）</div>
+    <div class="phone"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;灵雀浏览器&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --bg: #ffffff;
+    --fg: #111318;
+    --sub: #6b7280;
+    --card: #f3f4f6;
+    --line: #e6e8eb;
+    --brand: #1f6feb;
+    --danger: #e5484d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0d12;
+      --fg: #f2f4f8;
+      --sub: #8b93a7;
+      --card: #171a22;
+      --line: #252a35;
+      --brand: #4c8dff;
+      --danger: #ff6369;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 92px 24px 48px; }
+  .logo {
+    font-size: 25px; font-weight: 600; letter-spacing: -0.5px;
+    text-align: center; margin-bottom: 8px;
+  }
+  .tag { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 38px; }
+  form {
+    display: flex; align-items: center;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 26px; height: 52px; padding: 0 6px 0 18px;
+  }
+  input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    color: var(--fg); font-size: 16px; height: 100%;
+  }
+  input::placeholder { color: var(--sub); }
+  button {
+    border: 0; background: var(--brand); color: #fff;
+    border-radius: 20px; height: 40px; padding: 0 17px;
+    font-size: 14px; font-weight: 500;
+  }
+  button:active { opacity: .82; }
+  .gridbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 34px 2px 10px; font-size: 12px; color: var(--sub);
+  }
+  .gridbar button {
+    background: transparent; color: var(--sub);
+    height: auto; padding: 3px 8px; font-size: 12px; font-weight: 400;
+    border-radius: 9px;
+  }
+  .gridbar button:active { background: var(--card); }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  a.site {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 74px; gap: 7px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px;
+    color: var(--fg); text-decoration: none; font-size: 13px;
+    -webkit-touch-callout: none;
+  }
+  a.site:active { background: var(--line); }
+  a.site .name {
+    max-width: 100%; padding: 0 6px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .mark {
+    width: 24px; height: 24px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 600; flex: none;
+  }
+  a.site.add .mark { background: var(--line); color: var(--sub); font-weight: 400; }
+  .del {
+    display: none; position: absolute; top: -7px; right: -7px;
+    width: 21px; height: 21px; border-radius: 50%;
+    background: var(--danger); color: #fff;
+    font-size: 14px; line-height: 19px; text-align: center;
+    border: 2px solid var(--bg);
+  }
+  body.editing .del { display: block; }
+  body.editing a.site { border-color: var(--line); }
+  .empty {
+    grid-column: 1 / -1; padding: 20px 0;
+    font-size: 13px; color: var(--sub); text-align: center;
+  }
+  .foot {
+    margin-top: 44px; text-align: center;
+    font-size: 12px; color: var(--sub);
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;logo&quot;&gt;灵雀浏览器&lt;/div&gt;
+  &lt;div class=&quot;tag&quot;&gt;没有开屏，没有摇一摇&lt;/div&gt;
+
+  &lt;form onsubmit=&quot;return go(event)&quot;&gt;
+    &lt;input id=&quot;q&quot; type=&quot;text&quot; placeholder=&quot;搜索或输入网址&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;前往&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;div class=&quot;gridbar&quot;&gt;
+    &lt;span&gt;常用&lt;/span&gt;
+    &lt;button id=&quot;editBtn&quot; type=&quot;button&quot; onclick=&quot;toggleEdit()&quot;&gt;编辑&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid&quot; id=&quot;grid&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;foot&quot;&gt;灵雀浏览器 0.4&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+var grid = document.getElementById(&#x27;grid&#x27;);
+var editBtn = document.getElementById(&#x27;editBtn&#x27;);
+var bookmarks = [];
+
+function initial(title, url) {
+  var t = String(title || &#x27;&#x27;).trim();
+  if (t) {
+    var first = t.charAt(0);
+    return /[a-z]/i.test(first) ? first.toUpperCase() : first;
+  }
+  var host = &#x27;&#x27;;
+  try { host = new URL(url).hostname.replace(/^www\./, &#x27;&#x27;); } catch (e) { host = &#x27;&#x27;; }
+  return host ? host.charAt(0).toUpperCase() : &#x27;·&#x27;;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? &#x27;&#x27; : s)
+    .replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;)
+    .replace(/&gt;/g, &#x27;&amp;gt;&#x27;).replace(/&quot;/g, &#x27;&amp;quot;&#x27;);
+}
+
+function render(list) {
+  bookmarks = Array.isArray(list) ? list : [];
+  var html = &#x27;&#x27;;
+  for (var i = 0; i &lt; bookmarks.length; i++) {
+    var b = bookmarks[i];
+    html += &#x27;&lt;a class=&quot;site&quot; href=&quot;&#x27; + escapeHtml(b.url) + &#x27;&quot; data-id=&quot;&#x27; + b.id + &#x27;&quot;&gt;&#x27;
+      + &#x27;&lt;span class=&quot;del&quot; onclick=&quot;removeBookmark(event,&#x27; + b.id + &#x27;)&quot;&gt;×&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;mark&quot;&gt;&#x27; + escapeHtml(initial(b.title, b.url)) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;span class=&quot;name&quot;&gt;&#x27; + escapeHtml(b.title || b.url) + &#x27;&lt;/span&gt;&#x27;
+      + &#x27;&lt;/a&gt;&#x27;;
+  }
+  if (bookmarks.length === 0) {
+    html += &#x27;&lt;div class=&quot;empty&quot;&gt;还没有书签，打开网页后用菜单「加书签」添加&lt;/div&gt;&#x27;;
+  }
+  html += &#x27;&lt;a class=&quot;site add&quot; href=&quot;javascript:addHint()&quot;&gt;&#x27;
+    + &#x27;&lt;span class=&quot;mark&quot;&gt;＋&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;添加&lt;/span&gt;&lt;/a&gt;&#x27;;
+  grid.innerHTML = html;
+}
+
+function toggleEdit() {
+  var editing = document.body.classList.toggle(&#x27;editing&#x27;);
+  editBtn.textContent = editing ? &#x27;完成&#x27; : &#x27;编辑&#x27;;
+}
+
+function removeBookmark(event, id) {
+  event.preventDefault();
+  event.stopPropagation();
+  if (window.LincHome &amp;&amp; LincHome.removeBookmark) {
+    LincHome.removeBookmark(id);
+  }
+}
+
+function addHint() {
+  if (window.LincHome &amp;&amp; LincHome.addHint) {
+    LincHome.addHint();
+  }
+}
+
+// 原生侧删除完成后回灌最新列表
+window.LincBookmarks = render;
+
+function go(e) {
+  e.preventDefault();
+  var v = document.getElementById(&#x27;q&#x27;).value.trim();
+  if (!v) return false;
+  if (/^https?:\/\//i.test(v)) {
+    location.href = v;
+  } else if (v.indexOf(&#x27;.&#x27;) &gt; -1 &amp;&amp; v.indexOf(&#x27; &#x27;) === -1) {
+    location.href = &#x27;https://&#x27; + v;
+  } else {
+    location.href = &#x27;https://www.bing.com/search?q=&#x27; + encodeURIComponent(v);
+  }
+  return false;
+}
+
+// 原生桥在就等它灌数据（避免先画一版空白再被替换）；不在才自己画个空宫格兜底
+render([]);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+  </div>
+
+  <div class="item">
+    <div class="cap">网页 · 查找条展开（输入即时高亮，计数 1/6）</div>
+    <div class="phone">
+      <div class="mockbar">
+        <div class="ic">‹</div>
+        <div class="url">example.com/article</div>
+        <div class="ic">⌗</div>
+        <div class="ic">↻</div>
+        <div class="ic">⋮</div>
+      </div>
+      <div class="findbar">
+        <div class="inputbox">灵雀<span class="caret"></span></div>
+        <div class="count">1/6</div>
+        <div class="ic">⌃</div>
+        <div class="ic">⌄</div>
+        <div class="ic">✕</div>
+      </div>
+      <div class="page">
+        <div class="ln w1"></div>
+        <div class="ln w2"></div>
+        <div class="ln w3"></div>
+        <div class="ln" style="width:96%"></div>
+        <div class="ln w4"></div>
+        <div class="ln w2"></div>
+        <div class="ln" style="width:100%;height:9px;background:#EDF0F3"></div>
+        <div class="ln w5"></div>
+        <div class="ln w2"></div>
+        <div class="ln w3"></div>
+        <div class="ln" style="width:100%"></div>
+        <div class="ln" style="width:72%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

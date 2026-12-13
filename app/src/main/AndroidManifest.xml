@@ -4,6 +4,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 网页里的语音输入、录音需要它；只在网页主动请求时才要 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 网页要定位（地图、找店、外卖）时才请求；两项一起要，Android 12+ 才给「大致/精确」的选项 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- 下载：前台服务负责传输，通知栏显示进度 -->
