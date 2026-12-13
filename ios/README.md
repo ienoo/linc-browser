@@ -70,4 +70,13 @@ ios/
 
 ## 构建产物
 
-CI 出的是**未签名 ipa**，装机流程见 `Sideloadly装机指南.md`。
+CI 出的是**未签名 ipa**，装机流程见 `出包与装机指南.md`。
+
+## 仓库与 CI
+
+仓库 `ienoo/linc-browser` 是 public：仓库内已不含内网主机名、IP 与对外域名
+（真实部署参数在本地 `deploy/local/`，已忽略），公开无泄露风险；
+public 仓的 macOS runner 不计费，构建额度不再受限。
+
+`.github/workflows/ios.yml` 在改动 `ios/**` 或 workflow 本身时触发，也可手动
+`Run workflow`。产物在 Actions 页面的 Artifacts 里下载。
